@@ -1,41 +1,36 @@
-markdown
-# Bird's-Eye View (IPM) - تبدیل نمای پرسپکتیو به نمای بالا
+# BEV Advanced — Automotive Vision
 
-یک پروژه ساده برای تبدیل ویدیوی جاده (یا هر سطح صاف) به نمای Bird's-Eye View با استفاده از Inverse Perspective Mapping.
+A Python desktop prototype for transforming a road-camera view into a Bird's-Eye View (BEV) using a planar homography.
 
-## امکانات
-- کار روی ویدیوهای از قبل ضبط‌شده
-- انتخاب ۴ نقطه با موس
-- ذخیره خودکار نقاط
-- نمایش همزمان تصویر اصلی و نمای بالا
-- امکان ذخیره ویدیوی خروجی
+## Current features
+- Open prerecorded video
+- Connect to a USB camera (camera index 0)
+- Select four road-plane points in the order TL, TR, BR, BL
+- Display original and BEV views side by side
+- Save calibration metadata as JSON
 
-## نصب
-
-```bash
+## Setup (Windows)
+```powershell
+py -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
 pip install -r requirements.txt
-```
-
-## نحوه استفاده
-
-1. یک ویدیو با نام `video.mp4` داخل پوشه پروژه قرار دهید.
-2. برنامه را اجرا کنید:
-
-```bash
 python main.py
 ```
 
-3. روی تصویر سمت چپ ۴ نقطه انتخاب کنید (به ترتیب: بالا چپ → بالا راست → پایین راست → پایین چپ)
-4. کلید `SPACE` را بزنید تا پخش شود.
+## Calibration
+1. Open a video or connect a camera.
+2. Click **Select 4 Points**.
+3. Click four points on the approximately planar road surface in this order:
+   top-left, top-right, bottom-right, bottom-left.
+4. Save the calibration if desired.
 
-### کلیدها
-| کلید   | عملکرد                     |
-|--------|----------------------------|
-| SPACE  | پخش / توقف                 |
-| C      | پاک کردن نقاط              |
-| S      | شروع / توقف ذخیره ویدیو    |
-| Q      | خروج                       |
+## Important limitation
+This prototype uses a single homography and assumes the selected region is approximately planar. It does not produce a metrically accurate 3D reconstruction. Elevated objects can appear distorted in BEV.
 
-## نکات
-- نقاط را حتماً روی سطح زمین انتخاب کنید.
-- ویدیوهای حجیم را در گیت‌هاب آپلود نکنید.
+## Roadmap
+- Metric calibration and camera intrinsics
+- Lane detection
+- Quantitative evaluation
+- Improved live-camera processing
+- Exportable experiment reports
